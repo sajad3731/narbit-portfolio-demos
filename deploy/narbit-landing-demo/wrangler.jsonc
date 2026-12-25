@@ -1,0 +1,11 @@
+{
+  "name": "narbit-landing-demo",
+  "main": "../../narbit-client/apps/landing/.cloudflare/output/v1/workers/default/bundle/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "no_bundle": true,
+  "find_additional_modules": true,
+  "base_dir": "../../narbit-client/apps/landing/.cloudflare/output/v1/workers/default/bundle",
+  "rules": [{ "type": "ESModule", "globs": ["**/*.js", "**/*.mjs"] }],
+  "assets": { "directory": "../../narbit-client/apps/landing/.cloudflare/output/v1/workers/default/assets", "binding": "ASSETS" }
+}

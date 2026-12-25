@@ -1,0 +1,16 @@
+import { createRequire } from 'node:module';
+const require = createRequire('/Users/sajadmahdian/Projects/OTHERS/NARBIT-CO/narbit/client-panel/node_modules/');
+const { chromium } = require('playwright');
+const base = process.argv[2];
+const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--no-proxy-server'] });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, storageState: 'state-nb.json' });
+const pg = await ctx.newPage();
+pg.on('pageerror', (e) => console.log('pageerror: ' + e.message.slice(0, 200)));
+pg.on('console', (m) => { if (m.type() === 'error') console.log('console: ' + m.text().slice(0, 200)); });
+await pg.goto(base + '/', { waitUntil: 'networkidle' });
+await pg.waitForTimeout(2000);
+await pg.locator('a[href="/wallet"]').first().click();
+await pg.waitForTimeout(3000);
+console.log('after click', pg.url(), (await pg.locator('body').innerText()).replace(/\s+/g, ' ').slice(0, 120));
+await pg.evaluate(() => window.next?.router?.push?.('/history'));
+await b.close();

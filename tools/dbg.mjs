@@ -1,0 +1,15 @@
+import { createRequire } from 'node:module';
+const require = createRequire('/Users/sajadmahdian/Projects/OTHERS/NARBIT-CO/narbit/client-panel/node_modules/');
+const { chromium } = require('playwright');
+const b = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--no-proxy-server'] });
+const pg = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+pg.on('console', (m) => console.log('console', m.type(), m.text().slice(0, 300)));
+pg.on('pageerror', (e) => console.log('pageerror', e.message.slice(0, 300)));
+pg.on('requestfailed', (r) => console.log('failed', r.url().slice(0, 120), r.failure()?.errorText));
+const pend = new Map(); pg.on('request', r => pend.set(r, Date.now())); pg.on('requestfinished', r => pend.delete(r)); pg.on('requestfailed', r => pend.delete(r));
+await pg.goto(process.argv[2], { waitUntil: 'domcontentloaded', timeout: 60000 });
+await pg.waitForTimeout(12000);
+console.log('TEXT', (await pg.locator('body').innerText()).slice(0, 300));
+console.log('PENDING', [...pend.keys()].map(r => r.url().slice(0,140)));
+console.log('SW', await pg.evaluate(() => navigator.serviceWorker?.controller?.scriptURL ?? 'none'));
+await b.close();

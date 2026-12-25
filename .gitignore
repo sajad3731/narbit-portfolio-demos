@@ -1,0 +1,8 @@
+/narbit-admin/
+/narbit-client/
+/nargold-admin/
+/nargold-client/
+node_modules/
+.wrangler/
+*.log
+.DS_Store
